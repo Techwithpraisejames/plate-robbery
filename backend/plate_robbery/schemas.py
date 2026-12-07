@@ -29,6 +29,8 @@ class Menu(BaseModel):
     def normalize_currency(cls, value):
         if isinstance(value, str):
             value = value.strip().upper()
+            if value in {"USD", "US$", "US DOLLAR", "US DOLLARS", "UNITED STATES DOLLAR"}:
+                return "USD"
             if value in {"NGN", "₦", "NAIRA", "NIGERIAN NAIRA", "N"}:
                 return "NGN"
         return value
