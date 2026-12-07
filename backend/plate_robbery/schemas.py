@@ -1,11 +1,21 @@
+import re
 from decimal import Decimal
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class MenuItem(BaseModel):
     name: str = Field(min_length=1)
-    price: Decimal = Field(gt=0)
+    price: Decimal = Field(gt=0, allow_inf_nan=False)
     description: str = ""
+
+    @field_validator("price", mode="before")
+    @classmethod
+    def normalize_price(cls, value):
+        if isinstance(value, str):
+            value = value.strip()
+            if re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?", value):
+                return value.replace(",", "")
+        return value
 
 
 class Menu(BaseModel):
