@@ -1,0 +1,8 @@
+openai-agents
+openai
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+pydantic>=2,<3
+pytest
