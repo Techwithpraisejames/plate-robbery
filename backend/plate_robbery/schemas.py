@@ -20,6 +20,15 @@ class MenuItem(BaseModel):
 
 class Menu(BaseModel):
     restaurant: str | None = None
-    currency: str = "NGN"
+    currency: str = "UNKNOWN"
     items: list[MenuItem]
     unreadable_items: list[str] = Field(default_factory=list)
+
+    @field_validator("currency", mode="before")
+    @classmethod
+    def normalize_currency(cls, value):
+        if isinstance(value, str):
+            value = value.strip().upper()
+            if value in {"NGN", "₦", "NAIRA", "NIGERIAN NAIRA", "N"}:
+                return "NGN"
+        return value

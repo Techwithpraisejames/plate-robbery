@@ -8,7 +8,7 @@ from .tools import calculate_damage, compare_prices
 
 def investigate(menu: Menu, location: str) -> str:
     if menu.currency.upper() != "NGN":
-        raise ValueError("This version requires a menu with confirmed NGN prices.")
+        raise ValueError("This version requires confirmed NGN prices. If the menu is in naira, rerun with --currency NGN.")
     if not menu.items:
         raise ValueError("No readable menu items found.")
     agent = Agent(
