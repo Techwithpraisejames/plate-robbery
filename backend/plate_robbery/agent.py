@@ -3,6 +3,7 @@ from agents import Agent, Runner, WebSearchTool
 from .config import MODEL, MONTHLY_INCOME
 from .schemas import Menu
 from .exchange import fetch_usd_rate, to_naira
+from .menu_stats import summarize_menu
 from decimal import Decimal
 from .prompts import DETECTIVE_PROMPT
 from .tools import calculate_damage, compare_prices
@@ -29,6 +30,7 @@ def investigate(menu: Menu, location: str) -> str:
         "monthly_income_ngn": str(MONTHLY_INCOME),
         "menu": {**menu.model_dump(mode="json"), "items": prices},
         "exchange_rate": rate,
+        "menu_summary": summarize_menu(prices, MONTHLY_INCOME),
     }
     result = Runner.run_sync(agent, json.dumps(case), max_turns=12)
     return result.final_output
