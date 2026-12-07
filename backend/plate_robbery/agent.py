@@ -5,7 +5,7 @@ from .schemas import Menu
 from .exchange import fetch_usd_rate, to_naira
 from .menu_stats import summarize_menu
 from decimal import Decimal
-from .prompts import DETECTIVE_PROMPT
+from .prompts import DETECTIVE_PROMPT, COMEDY_PROMPT
 from .tools import calculate_damage, compare_prices
 
 
@@ -33,4 +33,6 @@ def investigate(menu: Menu, location: str) -> str:
         "menu_summary": summarize_menu(prices, MONTHLY_INCOME),
     }
     result = Runner.run_sync(agent, json.dumps(case), max_turns=12)
-    return result.final_output
+    writer = Agent(name="Plate Robbery commentary", model=MODEL, instructions=COMEDY_PROMPT)
+    commentary = Runner.run_sync(writer, json.dumps({"case": case, "findings": result.final_output}), max_turns=1)
+    return f"{commentary.final_output}\n\n---\n\n## Evidence file\n\n{result.final_output}"
